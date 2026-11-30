@@ -25,20 +25,23 @@ async function loadFont(text: string): Promise<ArrayBuffer | null> {
   return null;
 }
 
-export async function ogImage(opts: { eyebrow: string; title: string; sub: string; badge?: { label: string; color: string }; icon?: React.ReactNode }) {
-  const text = opts.eyebrow + opts.title + opts.sub + (opts.badge?.label ?? "") + "買點applenews.me";
+export async function ogImage(opts: { eyebrow: string; title: string; sub: string; badge?: { label: string; color: string }; icon?: React.ReactNode; brand?: string }) {
+  const brand = opts.brand ?? "買點";
+  const text = opts.eyebrow + opts.title + opts.sub + (opts.badge?.label ?? "") + brand + "applenews.me";
+  // 英文字比較窄：用字數換算成大致的「中文字寬」決定標題大小
+  const titleWidth = /[\u4e00-\u9fff]/.test(opts.title) ? opts.title.length : opts.title.length / 2;
   const font = await loadFont(text);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F6F6F3", padding: "64px 72px", ...(font ? { fontFamily: "NotoTC" } : {}), color: "#141413" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 900, letterSpacing: 4 }}>買點</div>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 900, letterSpacing: 4 }}>{brand}</div>
           <div style={{ display: "flex", fontSize: 26, color: "#5C5C5C" }}>{opts.eyebrow}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
           {opts.icon && <div style={{ display: "flex", width: 220, height: 220, borderRadius: 32, background: "#FFFFFF", border: "2px solid #E2E2DE", alignItems: "center", justifyContent: "center", color: "#141413" }}>{opts.icon}</div>}
           <div style={{ display: "flex", flexDirection: "column", gap: 20, flex: 1 }}>
-            <div style={{ display: "flex", fontSize: opts.title.length > 16 ? 56 : 68, fontWeight: 900, lineHeight: 1.2 }}>{opts.title}</div>
+            <div style={{ display: "flex", fontSize: titleWidth > 16 ? 56 : 68, fontWeight: 900, lineHeight: 1.2 }}>{opts.title}</div>
             {opts.badge && <div style={{ display: "flex" }}><div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#FFFFFF", background: opts.badge.color, padding: "10px 28px", borderRadius: 14 }}>{opts.badge.label}</div></div>}
           </div>
         </div>

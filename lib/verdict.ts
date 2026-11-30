@@ -1,4 +1,5 @@
 import type { Announced, Product, Verdict } from "./products";
+import { md, type Locale } from "./i18n";
 
 export const VERDICT_META: Record<Verdict, { label: string; color: string; status: string }> = {
   buy: { label: "可以買", color: "#1A6B43", status: "剛更新，離下一代最遠" },
@@ -79,7 +80,8 @@ export function pendingTW(p: Product, today = todayISO()): Announced | null {
   return a.twRelease === null || a.twRelease > today ? a : null;
 }
 
-export function announcedLine(a: Announced): string {
+export function announcedLine(a: Announced, l: Locale = "zh"): string {
+  if (l === "en") return `${a.name} announced ${md(l, a.date)} · ${a.twRelease ? `on sale in Taiwan ${md(l, a.twRelease)}` : "not yet on sale in Taiwan"}`;
   const d = (s: string) => s.slice(5).replace("-", "/");
   return `${a.name} 已於 ${d(a.date)} 發表 · 台灣${a.twRelease ? ` ${d(a.twRelease)} 開賣` : "尚未發售"}`;
 }

@@ -34,16 +34,24 @@ npm run build
   - `summary` 會顯示在「小心／先別買／即將開賣」卡片的徽章旁，要寫成一般讀者看得懂的一句話，不要寫內部用語。
   - **新款已發表、台灣尚未開賣**時，一定要填 `announced`，包含 `name`、全球發表日 `date`、`twRelease`（未公布填 `null`）、`source`、`url`。填了之後判定自動變成「即將開賣」，卡片和產品頁上方會顯示「新款已發表：○○ 已於 MM/DD 發表 · 台灣尚未發售」，讓訪客知道已經有新款。台灣開賣後，把新款移進 `releasedTW`／`prev`／`history`，並刪掉 `announced`。
 - `lib/verdict.ts` — 判定規則（企劃書 4.2）與天數計算；頁面每小時重算（ISR）。`pendingTW()` 判斷有沒有已發表、台灣尚未開賣的新款。
-- `app/page.tsx` — 首頁：全系列最新一代卡片，可依分類切換。
+- **中英雙語**：中文版在 `/`、`/updates`、`/product/<slug>`；英文版同一頁加上 `/en` 前綴（`/en`、`/en/updates`、`/en/product/<slug>`）。內容都以台灣為準（Apple 台灣官網價、台灣開賣日），英文版是同一份資料的翻譯。
+  - 路由用兩組 route group，各有自己的 root layout（`<html lang>` 不同）：`app/(zh)/…` 是中文版，`app/(en)/en/…` 是英文版。兩邊的 `page.tsx` 只是薄薄一層，實際頁面在 `components/pages/HomePage.tsx`、`ProductPage.tsx`、`UpdatesPage.tsx`，用 `locale` 參數切換語言。
+  - `lib/i18n.ts` — `tr(locale, 中文)` 查英文、`localize(product, locale)` 把整筆產品資料換成英文、`href(locale, 路徑)` 加 `/en` 前綴、日期格式（`shortDate`、`longDate`、`md`、`ym`）。查不到翻譯時退回中文，不會壞頁。
+  - `lib/i18n/en.json` — 資料內容（`lib/products.ts`、`lib/events.ts` 裡所有中文字串）的「中文原文 → 英文」對照表；`lib/i18n/ui.ts` — 介面文字（按鈕、標題、判定名稱、分類名）的對照表。
+  - **資料只改中文那份**：`lib/products.ts`／`lib/events.ts` 仍是唯一來源；新增或修改中文字串後，要在 `lib/i18n/en.json` 補上同一句的英文（key 必須和中文一字不差）。
+  - `scripts/check-en.mjs`（`npm run check:en`）— 列出還沒有英文的中文字串（資料與介面都查），有缺漏時 exit 1；`--json` 會輸出缺漏清單方便補翻。
+  - `components/LangSwitch.tsx` — 頁首右上角與頁尾的「EN／中文」切換，連到另一種語言的同一頁。英文版頁首選單較長，隱藏選單小圖示並縮小間距（`.lang-en`）。
+  - 每頁的 metadata 都有 `alternates.languages`（hreflang），`app/sitemap.ts` 列出兩種語言並互相標示；分享預覽圖兩種語言各一套（`lib/og-pages.tsx`）。
+- `components/pages/HomePage.tsx`（`app/(zh)/page.tsx`、`app/(en)/en/page.tsx`）— 首頁：全系列最新一代卡片，可依分類切換。
 - `components/Name.tsx` — 產品名稱排版：括號內（如「（M5 Pro／Max）」）不在字中間斷行；只在括號前或「／」後換行。顯示產品名稱的地方一律用 `<Name text={…} />`。
-- `components/CategoryNav.tsx` — 分類切換（client component）：頂部選單與首頁分類列都連到 `/?cat=<分類>`，首頁只顯示該分類的卡片（`.grid[data-filter]` 以 CSS 隱藏其他分類）。分類鍵沿用 `CATEGORY_LABEL`：iphone／ipad／mac／wear／home；不帶 `cat` 即為全部。
+- `components/CategoryNav.tsx` — 分類切換（client component）：頂部選單與首頁分類列都連到 `/?cat=<分類>`（英文版 `/en?cat=<分類>`），首頁只顯示該分類的卡片（`.grid[data-filter]` 以 CSS 隱藏其他分類）。分類鍵沿用 `CATEGORY_LABEL`：iphone／ipad／mac／wear／home；不帶 `cat` 即為全部。
 - `app/sitemap.ts`、`app/robots.ts` — 網站地圖與 robots（網址一律 `https://applenews.me`）。
-- `app/opengraph-image.tsx`、`app/product/[slug]/opengraph-image.tsx`、`lib/og.tsx` — 分享預覽圖（1200×630）：產品頁含剪影、判定徽章與一句結論；中文字型從 Google Fonts 只抓用到的字。
+- `app/(zh)/opengraph-image.tsx`、`app/(zh)/product/[slug]/opengraph-image.tsx`（英文版在 `app/(en)/en/…`）、`lib/og-pages.tsx`、`lib/og.tsx` — 分享預覽圖（1200×630）：產品頁含剪影、判定徽章與一句結論；中文字型從 Google Fonts 只抓用到的字。
 - `lib/price.ts` — 由 `priceHistory` 算出每次變化的金額與百分比（`priceChanges`）、卡片用的「比上一代」（`genChange`，最近一次新一代上市價比較）與近 60 天官網調價（`recentChange`）與「+NT$1,000（+4.4%）」格式化。產品頁側欄顯示完整「起價變化」，首頁卡片顯示近 60 天的變化（漲紅、跌綠、不變灰）。
-- `app/updates/page.tsx` — 「最近消息」頁：彙整所有產品線的 signals，依日期新到舊排列，同一則消息影響多條產品線時合併顯示；首頁發表倒數與頁尾有連結；同時列出台灣官網價格變化（「價」標記：舊價 → 新價、金額與百分比、比較對象、來源），資料取自 `priceHistory` 中有確切日期、且不早於最早一則消息的紀錄，上市後日期不明的調價不列入。頁首有「全部／價格變化／消息」篩選，用隱藏的 radio 加 CSS 切換（不需要 JavaScript，頁面仍是靜態產生），按鈕上顯示各類筆數；只看價格時沒有價格變化的日期整天隱藏。專用網址：`/updates#price` 只看價格變化、`/updates#news` 只看消息（`components/UpdatesFilterSync.tsx` 開頁時依網址勾選篩選，點按鈕時同步改網址，不會捲動頁面；其他或空白 # 顯示全部）。
+- `components/pages/UpdatesPage.tsx`（`app/(zh)/updates`、`app/(en)/en/updates`）— 「最近消息」頁：彙整所有產品線的 signals，依日期新到舊排列，同一則消息影響多條產品線時合併顯示；首頁發表倒數與頁尾有連結；同時列出台灣官網價格變化（「價」標記：舊價 → 新價、金額與百分比、比較對象、來源），資料取自 `priceHistory` 中有確切日期、且不早於最早一則消息的紀錄，上市後日期不明的調價不列入。頁首有「全部／價格變化／消息」篩選，用隱藏的 radio 加 CSS 切換（不需要 JavaScript，頁面仍是靜態產生），按鈕上顯示各類筆數；只看價格時沒有價格變化的日期整天隱藏。專用網址：`/updates#price` 只看價格變化、`/updates#news` 只看消息（`components/UpdatesFilterSync.tsx` 開頁時依網址勾選篩選，點按鈕時同步改網址，不會捲動頁面；其他或空白 # 顯示全部）。
 - `lib/events.ts` — 即將到來的 Apple 發表會（日期、官方確認或媒體報導、來源、相關產品線）；過了日期自動從首頁消失。每日檢查時一併維護。
 - `components/EventStrip.tsx` — 首頁「即將到來的發表」倒數區塊，連到相關產品頁。
-- `app/product/[slug]/page.tsx` — 產品頁：判定、週期、Apple 台灣官網價（連到官網購買頁）、下一代訊號、規格建議、歷代上市時間；側欄「起價變化」底下有「看所有產品的價格變化 →」連到 `/updates#price`（用一般 `<a>` 整頁載入，打開時在頁首、已套用只看價格篩選）。
+- `components/pages/ProductPage.tsx`（`app/(zh)/product/[slug]`、`app/(en)/en/product/[slug]`）— 產品頁：判定、週期、Apple 台灣官網價（連到官網購買頁）、下一代訊號、規格建議、歷代上市時間；側欄「起價變化」底下有「看所有產品的價格變化 →」連到 `/updates#price`（用一般 `<a>` 整頁載入，打開時在頁首、已套用只看價格篩選）。
 - `components/Icons.tsx` — 內嵌 SVG 圖示、`CATEGORY_ICON`（分類圖示）與自繪產品剪影（首頁卡片與產品頁的產品圖）。
 - 產品圖：一律用 `components/Icons.tsx` 的 `DeviceIcon` 自繪線條剪影（`lib/products.ts` 每筆的 `icon`），全站統一風格。不用照片，也不用 Apple 官方產品照或 logo。新增產品線時，若沒有合適的剪影，就在 `DeviceIcon` 新增一個 kind。
 
@@ -54,6 +62,7 @@ npm run build
 - Vercel 專案：`applenews-site`（team `virus11456s-projects`），已連上 GitHub `virus11456/applenews`（production branch `main`），push `main` 即自動部署，不需手動觸發。
 - 正式網址：`https://applenews.me`；`www.applenews.me` 308 轉址到 apex；`applenews-five.vercel.app`、`applenews-site.vercel.app` 也指向同一專案。
 - GitHub repo：`https://github.com/virus11456/applenews`（`main` 分支）。
+- 英文版與中文版同一個專案、同一次部署：`https://applenews.me/en`。
 - 舊專案 `applenews`（未接 Git、需手動部署）已於 2026-10-08 刪除，網域全部移到 `applenews-site`。
 
 ## 更新紀錄
@@ -133,6 +142,7 @@ npm run build
 - 2026-10-04：每日檢查。官網 28 條產品線的清單與價格都沒有變動。MacBook Pro 新增 Bloomberg 10/1 訊號：OLED 觸控螢幕高階款（M5 Pro／Max，14、16 吋）最快 10 月、可能 11 月推出；結論改為「不管買哪一款都建議先等等」。
 
 - 2026-10-31：修正分享預覽圖建置失敗：Vercel 建置時 Google Fonts 偶爾下載失敗，原本會傳空字型清單導致整個部署失敗；改為重試三次，仍失敗就用 next/og 內建字型。
+- 2026-11-30：新增英文版（applenews.me/en）。全站頁面（首頁、產品頁、最近消息、分享預覽圖、網站地圖）都有英文；內容仍以台灣為準。資料只維護中文一份，英文用 `lib/i18n/en.json` 對照表翻譯（目前 377 句資料、約 100 句介面全部有英文），`npm run check:en` 檢查漏翻；每頁有 EN／中文切換與 hreflang。路由改成 `app/(zh)` 與 `app/(en)/en` 兩組，頁面內容搬到 `components/pages/`。
 - 2026-11-29：每日檢查。iPhone Duo：MacRumors 11/28 報導維修零件到位後，Apple 對內螢幕裂痕改為先維修、修不好才換新（原本直接換整支），reasons 同步改寫。官網產品線與 28 條價格都沒有變動。
 - 2026-11-28：每日檢查。iPhone 17、iPhone 17e：微博爆料者「定焦數碼」（MacRumors 11/27 轉述）稱 iPhone 18／18e 量產延到元旦前後，Gurman 仍說 2027 年 2–3 月推出、上市初期可能缺貨，各新增一則 C 級訊號，預估日期不變。11/27 無變動。官網產品線與 28 條價格都沒有變動。
 - 2026-11-26：每日檢查。MacBook Air：Gurman（Power On 11/25，MacRumors 轉述）稱大改款（可能 OLED）要到 2027 年底或 2028 年，明年初 M6 版外觀不變，新增 B 級訊號。官網產品線與 28 條價格都沒有變動。
@@ -188,3 +198,5 @@ npm run build
 ## 維護約定
 
 每次改動（功能、資料、部署方式）都同步更新本 README 的「結構」「部署」「更新紀錄」。
+
+中英同步：每次改 `lib/products.ts`／`lib/events.ts` 的中文，都要在 `lib/i18n/en.json` 補上對應英文；改了頁面文字要補 `lib/i18n/ui.ts`。commit 前跑 `npm run check:en`，必須顯示缺 0 個。

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import { Footer, Header } from "@/components/Chrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://applenews.me"),
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "zh-Hant": "/", en: "/en" } },
   openGraph: { siteName: "買點", locale: "zh_TW", type: "website" },
   twitter: { card: "summary_large_image" },
   title: { default: "買點｜Apple 全系列購買時機", template: "%s｜買點" },
@@ -19,9 +19,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
       </head>
       <body>
-        <Header />
+        <Header locale="zh" />
         <main>{children}</main>
-        <Footer />
+        <Footer locale="zh" />
       </body>
     </html>
   );
