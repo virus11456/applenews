@@ -142,6 +142,7 @@ npm run build
 - 2026-10-04：每日檢查。官網 28 條產品線的清單與價格都沒有變動。MacBook Pro 新增 Bloomberg 10/1 訊號：OLED 觸控螢幕高階款（M5 Pro／Max，14、16 吋）最快 10 月、可能 11 月推出；結論改為「不管買哪一款都建議先等等」。
 
 - 2026-10-31：修正分享預覽圖建置失敗：Vercel 建置時 Google Fonts 偶爾下載失敗，原本會傳空字型清單導致整個部署失敗；改為重試三次，仍失敗就用 next/og 內建字型。
+- 2026-12-01：每日檢查。Apple 11/30 推出 (RED) 紅色版（MacRumors 11/30），台灣官網已上架 AirPods Max 2 與 HomePod mini 2 紅色版、價格與一般版相同；兩條 reasons 從「可能推出、台灣未知」改為已上架。HomePod mini 2：HomePod 軟體 27.3 測試版開放 Siri AI 測試、正式版預計 12 月（MacRumors 11/30），reasons 更新。中英文同步更新（`npm run check:en` 缺 0 個）。官網產品線與 28 條價格都沒有變動。
 - 2026-11-30：新增英文版（applenews.me/en）。全站頁面（首頁、產品頁、最近消息、分享預覽圖、網站地圖）都有英文；內容仍以台灣為準。資料只維護中文一份，英文用 `lib/i18n/en.json` 對照表翻譯（目前 377 句資料、約 100 句介面全部有英文），`npm run check:en` 檢查漏翻；每頁有 EN／中文切換與 hreflang。路由改成 `app/(zh)` 與 `app/(en)/en` 兩組，頁面內容搬到 `components/pages/`。
 - 2026-11-29：每日檢查。iPhone Duo：MacRumors 11/28 報導維修零件到位後，Apple 對內螢幕裂痕改為先維修、修不好才換新（原本直接換整支），reasons 同步改寫。官網產品線與 28 條價格都沒有變動。
 - 2026-11-28：每日檢查。iPhone 17、iPhone 17e：微博爆料者「定焦數碼」（MacRumors 11/27 轉述）稱 iPhone 18／18e 量產延到元旦前後，Gurman 仍說 2027 年 2–3 月推出、上市初期可能缺貨，各新增一則 C 級訊號，預估日期不變。11/27 無變動。官網產品線與 28 條價格都沒有變動。
