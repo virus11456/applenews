@@ -389,7 +389,7 @@ export const PRODUCTS: Product[] = [
     priceHistory: [{ date: "2026-10-03", price: 74900, label: "256GB", kind: "start" }],
     twAvailable: true,
     summary: "首款折疊 iPhone，台灣 10/23 開賣但貨很緊；下一代傳明年秋天，Face ID 可能要等到第三代。",
-    reasons: ["9/9 與 iPhone 18 Pro 同場發表，台灣在首波開賣地區，10/16 晚上 8 點已開放預購，10/23 開始供貨。", "Apple 稱預購需求「非常驚人」；美國官網開放預購半小時內出貨就排到 2027 年 1 月。Apple 執行長 Ternus 11/2 表示目前仍缺貨、無法預估何時供需平衡，台灣想早拿到建議盡快在官網下單。", "Apple 證實台灣直營店 10/23 開賣日不提供現場購買，要先在官網預約指定時段到店取貨；台灣官網也標示「現僅供線上預訂」、每位顧客限購兩部。", "Apple 已承認「少數」iPhone Duo 內螢幕有裂痕問題，（未召回）；原本直接換整支新機，11 月底起維修零件到位，Apple 改為先嘗試維修（換內螢幕、轉軸組件），修不好才換新；問題多在使用初期出現，買到後頭幾週留意螢幕，有狀況就找 AppleCare。iFixit 也發現灰塵進入轉軸可能造成損傷，建議加購 AppleCare+、避免沙灘等多灰塵環境。", "CNET 用機器連續摺疊測試：超過 45 萬次仍能正常使用（以每天摺 100 次計算超過十年），約 39 萬次後轉軸開始變鬆；這項測試不涵蓋內螢幕裂痕問題。"],
+    reasons: ["9/9 與 iPhone 18 Pro 同場發表，台灣在首波開賣地區，10/16 晚上 8 點已開放預購，10/23 開始供貨。", "Apple 稱預購需求「非常驚人」；美國官網開放預購半小時內出貨就排到 2027 年 1 月。Apple 執行長 Ternus 11/2 表示目前仍缺貨、無法預估何時供需平衡，台灣想早拿到建議盡快在官網下單。", "Apple 證實台灣直營店 10/23 開賣日不提供現場購買，要先在官網預約指定時段到店取貨；台灣官網也標示「現僅供線上預訂」、每位顧客限購兩部。", "Apple 已承認「少數」iPhone Duo 內螢幕有裂痕問題（未召回）；原本直接換整支新機，11 月底起維修零件到位，Apple 改為先嘗試維修（換內螢幕、轉軸組件），修不好才換新；但 Bloomberg 12/2 報導維修零件供不應求，直營店缺料時可能改換新機，也可能要等；問題多在使用初期出現，買到後頭幾週留意螢幕，有狀況就找 AppleCare。iFixit 也發現灰塵進入轉軸可能造成損傷，建議加購 AppleCare+、避免沙灘等多灰塵環境。", "CNET 用機器連續摺疊測試：超過 45 萬次仍能正常使用（以每天摺 100 次計算超過十年），約 39 萬次後轉軸開始變鬆；這項測試不涵蓋內螢幕裂痕問題。"],
     signals: [
       { grade: "C", text: "數碼閒聊站：iPhone Duo 2 工程機仍是側邊 Touch ID，看不到 Face ID；內外螢幕尺寸（7.6／5.4 吋）與第一代相同。", source: "微博／MacRumors", date: "2026-11-18" },
       { grade: "B", text: "Gurman：之後的 iPhone Duo 會加入 Face ID、動作按鈕、望遠鏡頭，機身更薄更輕；但 Face ID 可能來不及放進 Duo 2，要等到 Duo 3。", source: "Bloomberg／MacRumors", date: "2026-11-15" },
@@ -419,6 +419,7 @@ export const PRODUCTS: Product[] = [
       "Bloomberg 報導 2027 年的 Pro 是 iPhone X 以來最大改款（四邊曲面玻璃）；很在意外觀設計的話可以考慮等，但要再等約一年。",
     ],
     signals: [
+      { grade: "C", text: "韓國爆料者 yeux1122：2027 年 20 週年 Pro 因成本與量產難度做不到全無邊框，仍保留縮小的動態島；四邊曲面螢幕不變。", source: "Naver／MacRumors", date: "2026-12-02" },
       { grade: "A", text: "歷代規律：Pro 系列自 13 Pro 起連續 6 代於 9 月發表（12 Pro 因疫情延至 10 月），下一代最可能為 2027 年 9 月。", source: "本站歷代紀錄", date: "2026-10-02" },
       { grade: "B", text: "Gurman：2027 年 20 週年 Pro 機種換 A21 Pro，前後玻璃包覆四邊、邊框更窄，是 iPhone X 以來 Pro 系列最大改款。", source: "Bloomberg／MacRumors", date: "2026-11-15" },
       { grade: "C", text: "微博爆料者 Instant Digital：2027 年下半年的 iPhone 拿掉動作按鈕，功能併入相機控制鍵（長按觸發）。", source: "微博／MacRumors", date: "2026-11-06" },
