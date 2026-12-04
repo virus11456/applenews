@@ -102,7 +102,6 @@
  "M5 Ultra 96GB／1TB": "M5 Ultra 96GB / 1TB",
  "M5 Max 上市價": "M5 Max launch price",
  "上一代 M4 Max 上市價": "Previous generation M4 Max launch price",
- "台灣 9/22 開賣，至今不到兩週；512GB 統一記憶體款 10 月底推出。": "On sale in Taiwan since Sep 22, less than two weeks ago; the 512GB unified memory model launches in late October.",
  "Bloomberg 報導下一代要到 2028 年的 M7 Ultra。": "Bloomberg reports the next generation won't come until the M7 Ultra in 2028.",
  "Gurman：Apple 跳過 M6 Ultra，Mac Studio 下一代 M7 Ultra 約 2028 年。": "Gurman: Apple is skipping the M6 Ultra; the next-generation Mac Studio with M7 Ultra is expected around 2028.",
  "Bloomberg／AppleInsider": "Bloomberg / AppleInsider",
@@ -126,7 +125,6 @@
  "上市價（附可調整高度支架）；上一代 Pro Display XDR 查無台灣官方上市價": "Launch price (with height-adjustable stand); no official Taiwan launch price found for the previous generation Pro Display XDR",
  "奈米紋理玻璃＋VESA 吊架（不同規格，不算漲跌）": "Nano-texture glass + VESA mount adapter (different configuration, not counted as a price change)",
  "2026 年剛取代 Pro Display XDR，更新週期很長，可以買。": "Just replaced the Pro Display XDR in 2026 and has a long update cycle. Buy now.",
- "台灣 2026-03-20 開賣，週期進度不到一成。": "On sale in Taiwan since 2026-03-20; cycle progress is under 10%.",
  "上一代 Pro Display XDR 賣了 6 年多才更新。": "The previous generation, Pro Display XDR, sold for over 6 years before it was updated.",
  "支架": "Stand",
  "[編輯建議：VESA 版與支架版]": "[Editor's note: VESA version vs. stand version]",
@@ -380,5 +378,8 @@
  "X／MacRumors": "X / MacRumors",
  "Apple 已承認「少數」iPhone Duo 內螢幕有裂痕問題（未召回）；原本直接換整支新機，11 月底起維修零件到位，Apple 改為先嘗試維修（換內螢幕、轉軸組件），修不好才換新；但 Bloomberg 12/2 報導維修零件供不應求，直營店缺料時可能改換新機，也可能要等；問題多在使用初期出現，買到後頭幾週留意螢幕，有狀況就找 AppleCare。iFixit 也發現灰塵進入轉軸可能造成損傷，建議加購 AppleCare+、避免沙灘等多灰塵環境。": "Apple has acknowledged that a \"small number\" of iPhone Duo inner displays have a cracking issue (no recall). Apple originally replaced the whole phone; since repair parts became available at the end of November, Apple first tries to repair it (replacing the inner display or hinge assembly) and replaces the phone only if the repair fails. However, Bloomberg reported on Dec 2 that repair parts are in short supply, so stores without parts may swap in a new phone instead, or you may have to wait. The problem mostly appears early in use, so watch the display for the first few weeks after you buy and contact AppleCare if anything goes wrong. iFixit also found that dust getting into the hinge may cause damage, and recommends adding AppleCare+ and avoiding dusty environments such as beaches.",
  "韓國爆料者 yeux1122：2027 年 20 週年 Pro 因成本與量產難度做不到全無邊框，仍保留縮小的動態島；四邊曲面螢幕不變。": "Korean leaker yeux1122: because of cost and production difficulty, the 2027 20th-anniversary Pro won't be fully bezel-free and keeps a smaller Dynamic Island; the four-sided curved display remains.",
- "Naver／MacRumors": "Naver / MacRumors"
+ "Naver／MacRumors": "Naver / MacRumors",
+ "台灣 2026-09-22 開賣，剛換代不久；512GB 統一記憶體款 10 月底推出。": "On sale in Taiwan since 2026-09-22, so it was updated recently; the 512GB unified memory model was slated for late October.",
+ "台灣 2026-03-20 開賣，週期進度還很低。": "On sale in Taiwan since 2026-03-20; it is still early in its cycle.",
+ "MacRumors 12/3 報導：部分 M5 Pro／Max／Ultra Mac 接 120Hz 以上的外接螢幕（包含 Studio Display XDR）時捲動會卡頓，M6 Mac 沒有這個問題；Apple 正在了解，暫時把更新率改成 60Hz 可避開。": "MacRumors reported on Dec 3 that some M5 Pro/Max/Ultra Macs stutter when scrolling on external displays running at 120Hz or higher (including the Studio Display XDR); M6 Macs aren't affected. Apple is looking into it; for now, setting the refresh rate to 60Hz avoids it."
 }

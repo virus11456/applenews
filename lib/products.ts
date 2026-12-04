@@ -210,7 +210,7 @@ export const PRODUCTS: Product[] = [
     priceHistory: [{ date: "2026-09-22", price: 84900, label: "M5 Max 上市價", kind: "newgen", vs: { price: 67900, label: "上一代 M4 Max 上市價" }, source: "https://www.apple.com/tw/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/" }],
     twAvailable: true,
     summary: "剛更新，離下一代最遠。",
-    reasons: ["台灣 9/22 開賣，至今不到兩週；512GB 統一記憶體款 10 月底推出。", "Bloomberg 報導下一代要到 2028 年的 M7 Ultra。"],
+    reasons: ["台灣 2026-09-22 開賣，剛換代不久；512GB 統一記憶體款 10 月底推出。", "Bloomberg 報導下一代要到 2028 年的 M7 Ultra。", "MacRumors 12/3 報導：部分 M5 Pro／Max／Ultra Mac 接 120Hz 以上的外接螢幕（包含 Studio Display XDR）時捲動會卡頓，M6 Mac 沒有這個問題；Apple 正在了解，暫時把更新率改成 60Hz 可避開。"],
     signals: [
       { grade: "B", text: "Gurman：Apple 跳過 M6 Ultra，Mac Studio 下一代 M7 Ultra 約 2028 年。", source: "Bloomberg／AppleInsider", date: "2026-06-28" },
       { grade: "B", text: "Gurman：Apple 跳過 M6 Pro／M6 Max，直接推 M7 Pro／Max。", source: "Bloomberg／MacRumors", date: "2026-07-12" },
@@ -257,7 +257,7 @@ export const PRODUCTS: Product[] = [
     priceHistory: [{ date: "2026-03-20", price: 109900, label: "上市價（附可調整高度支架）；上一代 Pro Display XDR 查無台灣官方上市價", kind: "start", source: "https://www.apple.com/tw/newsroom/2026/03/apple-introduces-stunning-studio-display-xdr/" }, { date: "2026-10-03", price: 107900, label: "奈米紋理玻璃＋VESA 吊架（不同規格，不算漲跌）", kind: "basis" }],
     twAvailable: true,
     summary: "2026 年剛取代 Pro Display XDR，更新週期很長，可以買。",
-    reasons: ["台灣 2026-03-20 開賣，週期進度不到一成。", "上一代 Pro Display XDR 賣了 6 年多才更新。"],
+    reasons: ["台灣 2026-03-20 開賣，週期進度還很低。", "上一代 Pro Display XDR 賣了 6 年多才更新。", "MacRumors 12/3 報導：部分 M5 Pro／Max／Ultra Mac 接 120Hz 以上的外接螢幕（包含 Studio Display XDR）時捲動會卡頓，M6 Mac 沒有這個問題；Apple 正在了解，暫時把更新率改成 60Hz 可避開。"],
     signals: [],
     specAdvice: [{ label: "支架", text: "[編輯建議：VESA 版與支架版]" }],
     history: [
